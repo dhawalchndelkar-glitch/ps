@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role and hostel info.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin", "worker"] },
+        "hostel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A student's delivery item order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "hostel": { "type": "string" },
+        "items": { "type": "string" },
+        "slot": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "batched", "delivered"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "carbonSaved": { "type": "number" }
+      },
+      "required": ["studentId", "hostel", "items", "slot", "status"]
+    },
+    "Batch": {
+      "title": "Batch",
+      "description": "A consolidated set of orders for a specific hostel and slot.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "hostel": { "type": "string" },
+        "slot": { "type": "string" },
+        "orderIds": { "type": "array" },
+        "workerId": { "type": "string" },
+        "status": { "type": "string", "enum": ["preparing", "on-way", "at-pickup", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostel", "slot", "orderIds", "status"]
+    },
+    "Analytics": {
+      "title": "Analytics",
+      "description": "Sustainability metrics for the campus.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "totalOrders": { "type": "number" },
+        "totalBatches": { "type": "number" },
+        "carbonSavedKg": { "type": "number" },
+        "riderReduction": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Application users and their roles."
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "Individual student orders."
+    },
+    "batches": {
+      "schema": "Batch",
+      "description": "Consolidated delivery batches."
+    },
+    "analytics": {
+      "schema": "Analytics",
+      "description": "Daily sustainability metrics."
+    }
+  }
+}

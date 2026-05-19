@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --shadow-3xl: 0 35px 60px -15px rgba(0, 0, 0, 0.1);
+  --radius-4xl: 40px;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-slate-50 text-slate-900 selection:bg-emerald-100 selection:text-emerald-900;
+  }
+}
+
+.glass-card {
+  @apply bg-white/40 border border-white shadow-xl rounded-4xl backdrop-blur-xl transition-all duration-300;
+}
+
+.slate-card {
+  @apply bg-slate-900 rounded-4xl p-8 text-white relative overflow-hidden;
+}
+

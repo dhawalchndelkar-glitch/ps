@@ -1,0 +1,6 @@
+{
+  "name": "Campus Consolidated Delivery",
+  "description": "A terminal-efficient, sustainable campus delivery system that aggregates hostel orders into fixed slots to reduce carbon emissions and congestion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
